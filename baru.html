@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THIS IS ME — KENALI DIRIMU | Media BK UNUGIRI</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vibegink: '#f43f5e',
+                        vibepurple: '#8b5cf6',
+                        vibecyan: '#06b6d4',
+                        vibeemerald: '#10b981',
+                        vibeamber: '#f59e0b',
+                        maroon: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#be123c',
+                            600: '#9f1239',
+                            700: '#881337',
+                            800: '#6b0f2b',
+                            900: '#4c0519',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        
+        body {
+            background: linear-gradient(-45deg, #fff5f6, #ffe4e8, #fdf2f4, #f8d7de, #fff8f9);
+            background-size: 400% 400%;
+            animation: maroonLightGradient 18s ease infinite;
+        }
+
+        @keyframes maroonLightGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(95, 12, 34, 0.92), rgba(68, 8, 25, 0.95));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(254, 205, 211, 0.25);
+            box-shadow: 0 18px 36px -8px rgba(76, 5, 25, 0.28);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(10deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.65; transform: scale(1.15); }
+        }
+
+        .animate-float-1 { animation: floatSlow 8s ease-in-out infinite; }
+        .animate-float-2 { animation: floatSlow 12s ease-in-out infinite reverse; }
+        .animate-pulse-glow { animation: pulseGlow 6s ease-in-out infinite; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printable-card, #printable-card * { visibility: visible; }
+            #printable-card { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased selection:bg-rose-700 selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden"
+      x-data="appData()" 
+      x-init="initApp()">
+
+    <!-- BACKGROUND ELEMEN -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="animate-float-1 absolute -top-20 -left-20 w-96 h-96 rounded-full opacity-35 blur-3xl transition-colors duration-1000"
+             :style="`background-color: ${currentTheme.color}`"></div>
+        <div class="animate-float-2 absolute top-1/3 -right-20 w-80 h-80 rounded-full opacity-30 blur-3xl bg-rose-400"></div>
+        <div class="animate-pulse-glow absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] rounded-full opacity-30 blur-3xl bg-red-300"></div>
+
+        <div class="animate-float-1 absolute top-20 right-10 w-16 h-16 border-2 border-rose-800/20 rounded-2xl rotate-12"></div>
+        <div class="animate-float-2 absolute bottom-40 left-10 w-12 h-12 border-2 border-rose-700/20 rounded-full"></div>
+        <div class="animate-float-1 absolute top-1/2 left-5 w-8 h-8 bg-rose-900/10 rounded-lg rotate-45"></div>
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#881337_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    </div>
+
+    <!-- NAVBAR HEADER -->
+    <header class="sticky top-0 z-50 bg-[#5e0b22]/95 border-b border-rose-200/25 px-6 py-4 backdrop-blur-xl shadow-lg">
+        <div class="max-w-6xl mx-auto flex justify-between items-center relative">
+            
+           <!-- 1. POJOK KIRI: TULISAN THIS IS ME -->
+            <div class="flex items-center cursor-pointer" @click="goToStep(1)">
+                <span class="font-serif font-extrabold tracking-widest text-xl sm:text-2xl md:text-3xl bg-gradient-to-r from-rose-200 via-amber-200 to-rose-100 bg-clip-text text-transparent drop-shadow-md hover:scale-105 transition transform">
+                    THIS IS ME
+                </span>
+            </div>
+
+           <!-- 2. NAVIGASI TENGAH: LOGO BK, FKIP, UNUGIRI -->
+            <div class="absolute left-1/2 transform -translate-x-1/2 flex items-center gap-2.5 sm:gap-3 bg-white/15 px-3 py-1.5 rounded-2xl border border-rose-200/30 backdrop-blur-md">
+                <template x-for="logo in headerLogos" :key="logo.label">
+                    <div class="h-8 sm:h-9 min-w-[2rem] flex items-center justify-center">
+                        <img :src="logo.src"
+                             :alt="logo.alt"
+                             x-show="!brokenLogos[logo.label]"
+                             @error="brokenLogos[logo.label] = true"
+                             class="h-8 sm:h-9 w-auto object-contain filter drop-shadow">
+                        <span x-show="brokenLogos[logo.label]"
+                              x-text="logo.label"
+                              class="px-2 py-1 rounded-lg bg-[#3d0615]/90 border border-rose-200/30 text-[10px] font-extrabold tracking-wider text-amber-200"></span>
+                    </div>
+                </template>
+            </div>
+
+            <!-- 3. POJOK KANAN: INDIKATOR TAHAP & TOMBOL ULANGI -->
+            <div class="flex items-center gap-4 text-xs md:text-sm">
+                <span class="text-slate-200 hidden md:inline">Tahap <span x-text="currentStep" class="text-amber-300 font-extrabold"></span> dari 11</span>
+                <button @click="resetAll()" class="text-xs text-slate-200 hover:text-rose-200 transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-950/80 border border-rose-200/25">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Ulangi
+                </button>
+            </div>
+        </div>
+        
+        <!-- PROGRESS BAR -->
+        <div class="w-full bg-rose-950/70 h-2 absolute bottom-0 left-0">
+            <div class="bg-gradient-to-r from-rose-400 via-amber-300 to-rose-200 h-2 transition-all duration-500 shadow-md"
+                 :style="`width: ${(currentStep / 11) * 100}%`"></div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 py-8 md:py-12 flex-grow w-full">
+
+        <!-- STEP 1: LANDING PAGE -->
+        <section x-show="currentStep === 1" x-transition.opacity.duration.500ms class="text-center space-y-8 py-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-rose-300/40 text-pink-200 text-xs md:text-sm font-semibold shadow-lg animate-bounce">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i> Media Bimbingan Konseling — Self Eksplorasi Siswa SMK
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6">
+                <h1 class="font-serif text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                    "Jujur deh, seberapa kenal sih kamu sama dirimu sendiri?"
+                </h1>
+
+                <div class="max-w-2xl mx-auto space-y-4 text-slate-100 text-sm md:text-base leading-relaxed">
+                    <p>Halo teman-teman! Pernah gak sih kamu merasa bingung memahami emosimu sendiri, sering merasa minder pas ngumpul sama teman, atau kadang merasa belum tau kepribadian aslimu itu kayak gimana?</p>
+                    <p>Melihat teman sebelah kayaknya pede banget dengan karakternya, sedangkan kamu kadang masih suka ragu dan membandingkan diri sama orang lain?</p>
+                    <div class="p-6 bg-[#3d0615]/80 rounded-2xl border-l-4 border-cyan-400 text-white font-medium my-6 shadow-xl text-left space-y-3">
+                        <p class="font-bold text-amber-300 flex items-center gap-2 text-sm md:text-base">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i> Catatan Refleksi Diri:
+                        </p>
+                        <p class="text-xs md:text-sm leading-relaxed text-slate-100">
+                            "Tenang dulu ya... Kamu gak sendirian kok. Di usia remaja SMK saat ini, wajar banget kalau kamu masih merasa mencari-cari jati diri. Kamu gak perlu memaksakan diri menjadi orang lain hanya untuk disukai. Setiap dari kamu punya 'setelan' kepribadian yang sangat unik. Ada yang pendiam tapi pemikirannya dalam, ada yang rame dan jago mencairkan suasana, ada yang sangat perasa dan peduli sama teman, dan ada yang tenang tapi sangat bisa diandalkan."
+                        </p>
+                        <p class="text-xs md:text-sm leading-relaxed text-slate-100 italic">
+                            "Lewat media ini, mari kita berhenti sejenak, melihat ke dalam diri, dan belajar menerima serta mencintai diri kita apa adanya. Yuk, kita mulai eksplorasi pribadi unikmu di sini!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button @click="goToStep(2)" class="px-8 py-4 bg-gradient-to-r from-[#881337] via-[#9f1239] to-[#be123c] hover:from-[#9f1239] hover:to-[#e11d48] text-white font-extrabold rounded-2xl shadow-xl shadow-rose-900/30 border border-rose-200/30 tracking-wide transition transform hover:-translate-y-1 inline-flex items-center gap-3">
+                MULAI EKSPLORASI DIRIMU <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </section>
+
+        <!-- STEP 2: PESAN & FONDASI DIRI -->
+        <section x-show="currentStep === 2" x-transition.opacity.duration.500ms class="space-y-8" x-cloak>
+            <div class="glass-card p-6 rounded-3xl text-center space-y-3">
+                <span class="text-xs font-semibold text-cyan-300 uppercase tracking-widest">Fondasi Mengenali Diri</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-white">Tiga Langkah Menjadi Pribadi yang Utuh</h2>
+                <p class="text-slate-200 text-sm md:text-base max-w-xl mx-auto">
+                    Proses tumbuh menjadi pribadi yang dewasa dan percaya diri itu bertahap. Ini tiga langkah sederhana yang bisa kamu pelajari:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl space-y-3 border-pink-400/40 hover:border-pink-300 transition">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500/30 text-pink-200 flex items-center justify-center font-bold">01</div>
+                    <h3 class="font-bold text-white text-lg">KENALI (Pahami Diri)</h3>
+                    <p class="text-slate-200 text-xs leading-relaxed">Cari tahu cara alamimu dalam berpikir, merespon emosi, dan berinteraksi sama orang-orang di sekitarmu.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-3 border-purple-400/40 hover:border-purple-300 transition">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/30 text-purple-200 flex items-center justify-center font-bold">02</div>
+                    <h3 class="font-bold text-white text-lg">TERIMA (Cintai Diri)</h3>
+                    <p class="text-slate-200 text-xs leading-relaxed">Belajar menerima keunikan dan kelebihanmu, sekaligus berdamai dengan hal-hal yang masih menjadi kekuranganmu.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl space-y-3 border-cyan-400/40 hover:border-cyan-300 transition">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/30 text-cyan-200 flex items-center justify-center font-bold">03</div>
+                    <h3 class="font-bold text-white text-lg">EKSPRESIKAN (Ciri Khas)</h3>
+                    <p class="text-slate-200 text-xs leading-relaxed">Tunjukkan keunikan pribadimu secara jujur, positif, dan percaya diri dalam kehidupan sehari-hari.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl border border-emerald-400/50 space-y-3">
+                <p class="text-xs uppercase tracking-widest text-emerald-300 font-extrabold flex items-center gap-2">
+                    <i data-lucide="heart" class="w-4 h-4"></i> Catatan Penting Refleksi
+                </p>
+                <p class="text-slate-100 text-xs md:text-sm leading-relaxed">
+                    "Ingat ya, hasil tes kepribadian ini bukan buat membatasi atau mengotak-ngotakkan dirimu. Ini cuma alat bantu cermin awal biar kamu makin paham: 'Oh, ternyata aku itu tipe orang yang kayak begini ya!'. Jadi, jangan minder kalau kepribadianmu beda dari temanmu. Semuanya berharga dan punya keindahannya masing-masing!"
+                </p>
+            </div>
+
+            <div class="flex justify-between items-center pt-4">
+                <button @click="goToStep(1)" class="px-5 py-2.5 rounded-xl glass-card text-slate-200 text-sm hover:opacity-90">Kembali</button>
+                <button @click="goToStep(3)" class="px-6 py-3 bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold rounded-xl text-sm inline-flex items-center gap-2 shadow-lg border border-rose-200/30">
+                    Lanjut Pilih Tipe <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 3: MBTI SELECTOR + PENJELASAN 8 DIMENSI MBTI -->
+        <section x-show="currentStep === 3" x-transition.opacity.duration.500ms class="space-y-8" x-cloak>
+            <div class="glass-card p-6 rounded-3xl text-center space-y-3">
+                <span class="text-xs font-semibold text-cyan-300 uppercase tracking-widest">Self Eksplorasi MBTI</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-white">Pilih Tipe Kepribadianmu</h2>
+                <p class="text-slate-200 text-sm max-w-xl mx-auto">Klik salah satu karakter di bawah ini yang merasa paling pas sama gambaran dirimu:</p>
+            </div>
+
+            <!-- LINK TES MBTI -->
+            <div class="glass-card p-6 rounded-2xl border-cyan-400/40 space-y-4">
+                <div class="flex items-start gap-4">
+                    <div class="p-3 bg-cyan-500/30 text-cyan-200 rounded-xl">
+                        <i data-lucide="help-circle" class="w-6 h-6"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white">Belum pernah tes MBTI atau mau tes ulang?</h4>
+                        <p class="text-slate-200 text-xs">Kamu bisa tes gratis sebentar di web Sakinorva. Jawab dengan santai dan jujur sesuai kebiasaan aslimu ya!</p>
+                    </div>
+                </div>
+                <a href="https://sakinorva.net/functions" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#3d0615]/90 hover:bg-[#2d0410] text-cyan-300 text-xs font-semibold rounded-xl border border-cyan-400/40 transition">
+                    Tes MBTI Gratis di Sakinorva <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <!-- PILIHAN 16 TIPE MBTI -->
+            <div class="space-y-4">
+                <div class="inline-block px-4 py-1.5 rounded-xl glass-card">
+                    <h3 class="text-sm font-semibold text-slate-100">Pilihan Tipe MBTI (16 Karakter Personal): <span class="text-amber-300 font-bold" x-show="!userMBTI">(Wajib Pilih Salah Satu)</span></h3>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <template x-for="(data, code) in mbtiDatabase" :key="code">
+                        <button @click="selectMBTI(code)"
+                                :class="userMBTI === code ? 'border-amber-400 bg-[#881337] text-white shadow-xl font-bold scale-105 ring-2 ring-amber-300/60' : 'border-rose-200/25 glass-card text-slate-100 hover:border-cyan-400/60'"
+                                class="p-3 rounded-2xl border text-center transition transform flex flex-col items-center justify-center gap-2 group">
+                            
+                            <div class="w-16 h-16 rounded-2xl p-1 flex items-center justify-center shadow-inner overflow-hidden relative"
+                                 :style="`background-color: ${data.bgColor}`">
+                                <img :src="data.img"
+                                     :alt="code"
+                                     x-show="!brokenMbtiImgs[code]"
+                                     @error="brokenMbtiImgs[code] = true"
+                                     class="w-full h-full object-cover rounded-xl">
+                                <span x-show="brokenMbtiImgs[code]"
+                                      x-text="code"
+                                      class="text-xs font-extrabold tracking-widest text-white"></span>
+                            </div>
+
+                            <span class="font-extrabold tracking-wider text-base text-white" x-text="code"></span>
+                            <span class="text-[10px] text-slate-200 group-hover:text-amber-200" x-text="data.title"></span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <!-- PENJELASAN 8 DIMENSI MBTI -->
+            <div class="glass-card p-6 rounded-3xl border border-cyan-400/40 space-y-4 pt-6">
+                <div class="flex items-center gap-2 border-b border-white/10 pb-3">
+                    <i data-lucide="book-open" class="w-5 h-5 text-cyan-300"></i>
+                    <h3 class="font-bold text-white text-base">Panduan Edukasi: Arti 8 Dimensi Huruf MBTI</h3>
+                </div>
+                <p class="text-xs text-slate-200 leading-relaxed">
+                    Sebelum melanjutkan, yuk pahami dasar 4 pasang preferensi dimensi MBTI agar kamu lebih mengerti arti kombinasi huruf kepribadianmu:
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <div class="p-3.5 bg-[#3d0615]/80 rounded-2xl border border-white/10 space-y-1">
+                        <p class="text-xs font-bold text-pink-300">E — Extraversion <span class="text-slate-400 font-normal">(Ekstraversi)</span></p>
+                        <p class="text-[11px] text-slate-200 leading-snug">Mendapat energi dari berinteraksi dengan orang banyak dan suasana ramai.</p>
+                    </div>
+                    <div class="p-3.5 bg-[#3d0615]/80 rounded-2xl border border-white/10 space-y-1">
+                        <p class="text-xs font-bold text-purple-300">I — Introversion <span class="text-slate-400 font-normal">(Introversi)</span></p>
+                        <p class="text-[11px] text-slate-200 leading-snug">Mendapat energi dari suasana tenang, waktu sendiri, dan pemikiran mendalam.</p>
+                    </div>
+
+                    <div class="p-3.5 bg-[#3d0615]/80 rounded-2xl border border-white/10 space-y-1">
+                        <p class="text-xs font-bold text-cyan-300">S — Sensing <span class="text-slate-400 font-normal">(Pengindraan)</span></p>
+                        <p class="text-[11px] text-slate-200 leading-snug">Fokus pada fakta nyata, detail riil, bukti konkret, dan pengalaman praktis.</p>
+                    </div>
+                    <div class="p-3.5 bg-[#3d0615]/80 rounded-2xl border border-white/10 space-y-1">
+                        <p class="text-xs font-bold text-amber-300">N — Intuition <span class="text-slate-400 font-normal">(Intuisi)</span></p>
+                        <p class="text-[11px] text-slate-200 leading-snug">Fokus pada gambaran besar, ide-ide baru, pola, dan imajinasi masa depan.</p>
+                    </div>
+
+                    <div class="p-3.5 bg-[#3d0615]/80 rounded-2xl border border-white/10 space-y-1">
+                        <p class="text-xs font-bold text-emerald-300">T — Thinking <span class="text-slate-400 font-normal">(Pikir)</span></p>
+                        <p class="text-[11px] text-slate-200 leading-snug">Mengambil keputusan berdasarkan logika objektif, alasan rasional, dan kebenaran.</p>
+                    </div>
+                    <div class="p-3.5 bg-[#3d0615]/80 rounded-2xl border border-white/10 space-y-1">
+                        <p class="text-xs font-bold text-rose-300">F — Feeling <span class="text-slate-400 font-normal">(Perasaan)</span></p>
+                        <p class="text-[11px] text-slate-200 leading-snug">Mengambil keputusan berdasarkan nilai kemanusiaan, empati, dan perasaan orang lain.</p>
+                    </div>
+
+                    <div class="p-3.5 bg-[#3d0615]/80 rounded-2xl border border-white/10 space-y-1">
+                        <p class="text-xs font-bold text-blue-300">J — Judging <span class="text-slate-400 font-normal">(Penilaian/Keteraturan)</span></p>
+                        <p class="text-[11px] text-slate-200 leading-snug">Menyukai gaya hidup yang terstruktur, punya jadwal jelas, terencana, dan rapi.</p>
+                    </div>
+                    <div class="p-3.5 bg-[#3d0615]/80 rounded-2xl border border-white/10 space-y-1">
+                        <p class="text-xs font-bold text-amber-400">P — Perceiving <span class="text-slate-400 font-normal">(Pengamatan/Fleksibilitas)</span></p>
+                        <p class="text-[11px] text-slate-200 leading-snug">Menyukai gaya hidup yang santai, spontan, fleksibel, dan adaptif terhadap perubahan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-4">
+                <button @click="goToStep(2)" class="px-5 py-2.5 rounded-xl glass-card text-slate-200 text-sm">Kembali</button>
+                <button @click="validateAndNext(4)"
+                        :class="!userMBTI ? 'opacity-50 cursor-not-allowed bg-rose-950/70 text-slate-400' : 'bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold shadow-lg border border-rose-200/30'"
+                        class="px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition">
+                    Lihat Penjelasan Pilihanmu <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 4: RESULT DISPLAY -->
+        <section x-show="currentStep === 4" x-transition.opacity.duration.500ms class="space-y-8" x-cloak>
+            <template x-if="activeData">
+                <div class="space-y-8">
+                    <!-- ID CARD / RESULT HEADER -->
+                    <div class="glass-card p-8 rounded-3xl relative overflow-hidden border flex flex-col md:flex-row items-center gap-6" :style="`border-color: ${currentTheme.color}`">
+                        <div class="w-36 h-36 md:w-44 md:h-44 rounded-3xl p-2 flex-shrink-0 flex items-center justify-center shadow-2xl transition duration-500 transform hover:scale-110 overflow-hidden"
+                             :style="`background: linear-gradient(135deg, ${activeData.bgColor}, #3d0615)`">
+                            <img :src="activeData.img"
+                                 :alt="userMBTI"
+                                 x-show="!brokenMbtiImgs[userMBTI]"
+                                 @error="brokenMbtiImgs[userMBTI] = true"
+                                 class="w-full h-full object-cover rounded-2xl drop-shadow-lg">
+                            <span x-show="brokenMbtiImgs[userMBTI]"
+                                  x-text="userMBTI"
+                                  class="text-2xl font-extrabold tracking-widest text-white"></span>
+                        </div>
+
+                        <div class="space-y-3 relative z-10 text-center md:text-left flex-grow">
+                            <div class="flex items-center justify-center md:justify-start gap-2">
+                                <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest text-slate-900 shadow-md"
+                                      :style="`background-color: ${currentTheme.color}`" x-text="userMBTI"></span>
+                                <span class="text-xs text-cyan-300 font-semibold">• Tipe Terpilih</span>
+                            </div>
+                            <h2 class="font-serif text-3xl md:text-4xl font-bold text-white" x-text="activeData.title"></h2>
+                            <p class="text-slate-100 text-sm md:text-base leading-relaxed" x-text="activeData.tendency"></p>
+                        </div>
+                    </div>
+
+                    <!-- PENJELASAN KHUSUS KARAKTER -->
+                    <div class="glass-card p-6 rounded-3xl border border-pink-400/40 space-y-3">
+                        <h3 class="font-bold text-white text-base flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i> Mengenal Karakter Personal Tipe <span class="text-amber-300" x-text="userMBTI"></span>
+                        </h3>
+                        <p class="text-xs md:text-sm text-slate-100 leading-relaxed">
+                            Sebagai seorang <strong class="text-cyan-300" x-text="userMBTI"></strong>, kamu memiliki kombinasi gaya berpikir dan bertindak yang sangat khas. Kamu adalah pribadi yang unik dengan kecenderungan alami dalam berinteraksi, memproses informasi, serta mengambil keputusan sehari-hari.
+                        </p>
+                    </div>
+
+                    <!-- KELEBIHAN & TANTANGAN PRIBADI -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass-card p-6 rounded-2xl space-y-3 border-emerald-400/50">
+                            <h3 class="font-bold text-emerald-300 text-sm flex items-center gap-2">
+                                <i data-lucide="zap" class="w-4 h-4"></i> Kelebihan Utama Karaktermu
+                            </h3>
+                            <ul class="space-y-2">
+                                <template x-for="item in activeData.strengths" :key="item">
+                                    <li class="text-xs text-slate-200 flex items-center gap-2">
+                                        <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                                        <span x-text="item"></span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-2xl space-y-3 border-amber-400/50">
+                            <h3 class="font-bold text-amber-300 text-sm flex items-center gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i> Sisi Diri yang Perlu Dirawat/Dilatih
+                            </h3>
+                            <ul class="space-y-2">
+                                <template x-for="item in activeData.challenges" :key="item">
+                                    <li class="text-xs text-slate-200 flex items-center gap-2">
+                                        <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+                                        <span x-text="item"></span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- CATATAN REFLEKSI BK -->
+                    <div class="glass-card p-6 rounded-2xl border-cyan-400/50 space-y-2">
+                        <span class="text-[10px] uppercase font-bold text-cyan-300 tracking-wider">Pertanyaan Refleksi Khusus Tipe <span x-text="userMBTI"></span></span>
+                        <p class="text-sm font-medium text-white italic" x-text="`&quot;${activeData.bkQuestion}&quot;`"></p>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4">
+                        <button @click="goToStep(3)" class="px-5 py-2.5 rounded-xl glass-card text-slate-200 text-sm">Ganti Tipe</button>
+                        <button @click="goToStep(5)" class="px-6 py-3 bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold rounded-xl text-sm inline-flex items-center gap-2 shadow-lg border border-rose-200/30">
+                            Mulai Refleksi Diri <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </template>
+        </section>
+
+        <!-- STEP 5: REFLECTION ROOM (VALIDASI WAJIB ISI) -->
+        <section x-show="currentStep === 5" x-transition.opacity.duration.500ms class="space-y-8" x-cloak>
+            <div class="glass-card p-6 rounded-3xl text-center space-y-2">
+                <span class="text-xs font-semibold text-cyan-300 uppercase tracking-widest">Ruang Refleksi BK</span>
+                <h2 class="font-serif text-3xl font-bold text-white">Melihat ke Dalam Diri Sendiri</h2>
+                <p class="text-slate-200 text-sm">Coba luangkan waktu sebentar untuk menjawab pertanyaan refleksi ini ya <span class="text-amber-300 font-bold">(Wajib diisi semua)</span>:</p>
+            </div>
+
+            <div class="space-y-5">
+                <div class="glass-card p-6 rounded-2xl space-y-2">
+                    <label class="text-xs font-semibold text-slate-200">01 — Sisi kelebihan mana dari penjelasan kepribadian tadi yang paling membuatmu merasa bersyukur menjadi dirimu sendiri? <span class="text-amber-300">*</span></label>
+                    <textarea x-model="reflection.match" rows="2" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Saya bersyukur karena ternyata saya orangnya penyabar dan pintar menjaga rahasia teman..."></textarea>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl space-y-2">
+                    <label class="text-xs font-semibold text-slate-200">02 — Sifat atau kebiasaan apa dari dirimu yang kadang bikin kamu merasa capek atau pusing sendiri? <span class="text-amber-300">*</span></label>
+                    <textarea x-model="reflection.mismatch" rows="2" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Saya suka terlalu memikirkan perkataan orang lain, padahal belum tentu orang itu bermaksud jahat..."></textarea>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl space-y-2">
+                    <label class="text-xs font-semibold text-slate-200">03 — Sifat positif apa dalam dirimu yang paling ingin kamu tunjukkan ke orang-orang terdekatmu (keluarga/teman)? <span class="text-amber-300">*</span></label>
+                    <textarea x-model="reflection.newStrength" rows="2" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Ketiadaan pamrih saat membantu, kejujuran, atau sifat yang suka menghibur teman yang lagi sedih..."></textarea>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl space-y-2">
+                    <label class="text-xs font-semibold text-slate-200">04 — Hal apa yang paling sering bikin kamu merasa minder atau gak pede pas lagi berinteraksi sama teman? <span class="text-amber-300">*</span></label>
+                    <textarea x-model="reflection.hesitation" rows="2" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Merasa gak sepintar atau sekeren teman lain, atau takut gak diterima kalau ngomong jujur..."></textarea>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-4">
+                <button @click="goToStep(4)" class="px-5 py-2.5 rounded-xl glass-card text-slate-200 text-sm">Kembali</button>
+                <button @click="validateAndNext(6)"
+                        :class="(!reflection.match.trim() || !reflection.mismatch.trim() || !reflection.newStrength.trim() || !reflection.hesitation.trim()) ? 'opacity-50 cursor-not-allowed bg-rose-950/70 text-slate-400' : 'bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold shadow-lg border border-rose-200/30'"
+                        class="px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition">
+                    Pilih Kekuatan Pribadi <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 6: STRENGTH & GROWTH (VALIDASI PILIH & ISI) -->
+        <section x-show="currentStep === 6" x-transition.opacity.duration.500ms class="space-y-8" x-cloak>
+            <div class="glass-card p-6 rounded-3xl text-center space-y-2">
+                <span class="text-xs font-semibold text-cyan-300 uppercase tracking-widest">Pilar Karakter Positif</span>
+                <h2 class="font-serif text-3xl font-bold text-white">Pilih Kekuatan Karaktermu</h2>
+                <p class="text-slate-200 text-sm">Pilih maksimal 4 sifat positif dan isi ceritanya <span class="text-amber-300 font-bold">(Wajib diisi)</span>:</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <template x-for="item in strengthOptions" :key="item">
+                    <div role="button"
+                         tabindex="0"
+                         @click="toggleStrength(item)"
+                         @keydown.enter.prevent="toggleStrength(item)"
+                         :class="selectedStrengths.includes(item) ? 'border-amber-300 bg-[#881337] text-white font-bold scale-105 ring-2 ring-amber-300/60' : 'border-rose-200/25 glass-card text-slate-200'"
+                         class="p-3.5 rounded-xl border cursor-pointer text-xs font-medium flex items-center justify-between transition transform">
+                        <span x-text="item"></span>
+                        <i data-lucide="check" class="w-4 h-4 text-pink-300" x-show="selectedStrengths.includes(item)"></i>
+                    </div>
+                </template>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl space-y-2">
+                <label class="text-xs font-semibold text-slate-200">Ceritakan 1 pengalamanku saat kekuatan sifat itu membantuku atau orang lain: <span class="text-amber-300">*</span></label>
+                <textarea x-model="reflection.strengthProof" rows="2" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Waktu teman saya lagi ada masalah minggu lalu, saya mendengarkan curhatannya sampai dia merasa lega..."></textarea>
+            </div>
+
+            <div class="glass-card p-6 rounded-3xl space-y-4">
+                <h3 class="text-sm font-bold text-white">Satu Aspek Diri yang Paling Ingin Kamu Latih (Pilih 1 saja): <span class="text-amber-300" x-show="!selectedGrowth">(Wajib Pilih 1)</span></h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <template x-for="item in growthOptions" :key="item">
+                        <button @click="selectedGrowth = item"
+                                :class="selectedGrowth === item ? 'border-amber-300 bg-[#881337] text-white font-bold ring-2 ring-amber-300/60' : 'border-rose-200/25 bg-[#3d0615]/80 text-slate-200'"
+                                class="p-3 rounded-xl border text-xs font-medium transition text-left">
+                            <span x-text="item"></span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-4">
+                <button @click="goToStep(5)" class="px-5 py-2.5 rounded-xl glass-card text-slate-200 text-sm">Kembali</button>
+                <button @click="validateAndNext(7)" :disabled="selectedStrengths.length === 0 || !selectedGrowth || !reflection.strengthProof.trim()"
+                        :class="(selectedStrengths.length === 0 || !selectedGrowth || !reflection.strengthProof.trim()) ? 'opacity-50 cursor-not-allowed bg-rose-950/70 text-slate-400' : 'bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold shadow-lg border border-rose-200/30'"
+                        class="px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                    Pemahaman Personal Branding <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 7: PERSONAL BRANDING CONCEPT -->
+        <section x-show="currentStep === 7" x-transition.opacity.duration.500ms class="space-y-8" x-cloak>
+            <div class="glass-card p-6 rounded-3xl text-center space-y-2">
+                <span class="text-xs font-semibold text-cyan-300 uppercase tracking-widest">Eksplorasi Karakter</span>
+                <h2 class="font-serif text-3xl font-bold text-white">Membangun Personal Branding Otentik</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card p-6 rounded-2xl border-amber-400/50 space-y-3">
+                    <h3 class="font-bold text-amber-300 text-sm">❌ Personal Branding BUKAN...</h3>
+                    <ul class="text-xs text-slate-200 space-y-2">
+                        <li>• Pura-pura jadi orang lain biar dibilang keren</li>
+                        <li>• Bergaya terpaksa demi dipuji teman-teman</li>
+                        <li>• Menyembunyikan perasaan atau pura-pura sempurna</li>
+                        <li>• Pencitraan palsu yang bikin hatimu sendiri capek</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border-emerald-400/50 space-y-3">
+                    <h3 class="font-bold text-emerald-300 text-sm">✅ Personal Branding ADALAH...</h3>
+                    <ul class="text-xs text-slate-200 space-y-2">
+                        <li>• Keberanian menjadi dirimu sendiri secara jujur</li>
+                        <li>• Sikap positif dan konsistensi perbuatan baikmu</li>
+                        <li>• Cara ramahmu dalam memperlakukan orang lain</li>
+                        <li>• Kenangan positif yang diingat orang tentang dirimu</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl space-y-4 border-cyan-400/40">
+                <h3 class="font-bold text-white text-sm">Manfaat Paham Personal Branding Diri:</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3 bg-[#3d0615]/80 rounded-xl text-slate-200 border border-white/20">✨ Makin Gak Gampang Minder</div>
+                    <div class="p-3 bg-[#3d0615]/80 rounded-xl text-slate-200 border border-white/20">🤝 Berteman Jadi Lebih Nyaman</div>
+                    <div class="p-3 bg-[#3d0615]/80 rounded-xl text-slate-200 border border-white/20">💬 Paham Cara Mengontrol Emosi</div>
+                    <div class="p-3 bg-[#3d0615]/80 rounded-xl text-slate-200 border border-white/20">🌱 Makin Menghargai Diri Sendiri</div>
+                    <div class="p-3 bg-[#3d0615]/80 rounded-xl text-slate-200 border border-white/20">💖 Tidak Mudah Terpengaruh Negatif</div>
+                    <div class="p-3 bg-[#3d0615]/80 rounded-xl text-slate-200 border border-white/20">🌟 Menjadi Diri Sendiri yang Otentik</div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-4">
+                <button @click="goToStep(6)" class="px-5 py-2.5 rounded-xl glass-card text-slate-200 text-sm">Kembali</button>
+                <button @click="goToStep(8)" class="px-6 py-3 bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold rounded-xl text-sm inline-flex items-center gap-2 shadow-lg border border-rose-200/30">
+                    Rancang Kartu Profil <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 8: BUILD FORM (VALIDASI WAJIB ISI NAMA & MOTTO) -->
+        <section x-show="currentStep === 8" x-transition.opacity.duration.500ms class="space-y-8" x-cloak>
+            <div class="glass-card p-6 rounded-3xl text-center space-y-2">
+                <span class="text-xs font-semibold text-cyan-300 uppercase tracking-widest">Identitas Diri Positif</span>
+                <h2 class="font-serif text-3xl font-bold text-white">Rancang Kartu Personal Branding</h2>
+                <p class="text-slate-200 text-xs">Silakan lengkapi identitas di bawah ini <span class="text-amber-300 font-bold">(Nama Lengkap wajib diisi)</span>:</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-slate-200">Nama Lengkap / Panggilan: <span class="text-amber-300">*</span></label>
+                        <input type="text" x-model="brandForm.name" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Lya Rahmawati / Rizky">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-slate-200">Identitas Pribadimu (Ingin dikenal sebagai pribadi yang...):</label>
+                        <input type="text" x-model="brandForm.identity" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Pribadi yang Pendiam Tapi Perhatian">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-medium text-slate-200">Kekuatan Sikap & Sifat Positifmu:</label>
+                    <input type="text" x-model="brandForm.skills" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Pendengar yang Baik, Setia Kawan, Jujur">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-medium text-slate-200">Hal/Hobi yang Paling Bikin Hatimu Senang:</label>
+                    <input type="text" x-model="brandForm.interest" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Mendengarkan Musik, Menulis Cerita, Gambar Visual">
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-medium text-slate-200">Kalimat Pengingat Semangat Diri (Motto Hidup):</label>
+                    <input type="text" x-model="brandForm.tagline" class="w-full bg-[#3d0615]/90 border border-rose-200/25 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Misal: Bangga menjadi diri sendiri tanpa perlu membandingkan dengan orang lain.">
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-4">
+                <button @click="goToStep(7)" class="px-5 py-2.5 rounded-xl glass-card text-slate-200 text-sm">Kembali</button>
+                <button @click="validateAndNext(9)" :disabled="!brandForm.name.trim()"
+                        :class="!brandForm.name.trim() ? 'opacity-50 cursor-not-allowed bg-rose-950/70 text-slate-400' : 'bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold shadow-lg border border-rose-200/30'"
+                        class="px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                    Cetak ID Card Profil <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 9: DIGITAL SIGNATURE ID CARD -->
+        <section x-show="currentStep === 9" x-transition.opacity.duration.500ms class="space-y-8" x-cloak>
+            <div class="glass-card p-6 rounded-3xl text-center space-y-2">
+                <span class="text-xs font-semibold text-cyan-300 uppercase tracking-widest">Kartu Identitas Digital</span>
+                <h2 class="font-serif text-3xl font-bold text-white">KARTU PERSONAL BRANDING KAMU</h2>
+            </div>
+
+            <div id="printable-card" class="max-w-md mx-auto glass-card rounded-3xl p-8 space-y-6 border relative overflow-hidden shadow-2xl"
+                 :style="`border-color: ${currentTheme.color}`">
+                
+                <div class="absolute top-0 left-0 w-full h-2" :style="`background-color: ${currentTheme.color}`"></div>
+
+                <div class="flex items-center gap-4 pt-2">
+                    <div class="w-20 h-20 rounded-2xl p-1 flex-shrink-0 flex items-center justify-center overflow-hidden shadow-lg"
+                         :style="`background-color: ${activeData ? activeData.bgColor : '#881337'}`">
+                        <img :src="activeData ? activeData.img : ''"
+                             alt="Avatar"
+                             x-show="activeData && !brokenMbtiImgs[userMBTI]"
+                             @error="brokenMbtiImgs[userMBTI] = true"
+                             class="w-full h-full object-cover rounded-xl">
+                        <span x-show="!activeData || brokenMbtiImgs[userMBTI]"
+                              x-text="userMBTI || 'ME'"
+                              class="text-sm font-extrabold tracking-widest text-white"></span>
+                    </div>
+
+                    <div class="flex-grow space-y-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-serif text-xl font-bold text-white" x-text="brandForm.name || 'Siswa SMK'"></h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold text-slate-900 uppercase tracking-wider shadow"
+                                  :style="`background-color: ${currentTheme.color}`" x-text="userMBTI || 'MBTI'"></span>
+                        </div>
+                        <p class="text-xs text-cyan-300 font-semibold" x-text="brandForm.identity || 'Pribadi Otentik SMK'"></p>
+                    </div>
+                </div>
+
+                <div class="space-y-3 pt-3 border-t border-white/20">
+                    <div class="space-y-1">
+                        <span class="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Sifat Positif Utama</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <template x-for="s in selectedStrengths" :key="s">
+                                <span class="px-2 py-0.5 rounded-md bg-[#3d0615]/90 border border-rose-300/40 text-[11px] text-purple-200" x-text="s"></span>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <span class="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Sedang Dilatih</span>
+                        <p class="text-xs text-amber-300 font-semibold" x-text="selectedGrowth || 'Pengembangan Diri'"></p>
+                    </div>
+
+                    <div class="space-y-1 pt-1">
+                        <span class="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Motto Diri</span>
+                        <p class="text-xs italic text-slate-100 leading-relaxed font-serif" x-text="`&quot;${brandForm.tagline || 'Bangga menjadi diri sendiri.'}&quot;`"></p>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/20 flex justify-between items-center text-[10px] text-slate-300">
+                    <span>Media BK UNUGIRI</span>
+                    <span class="font-bold text-cyan-300">by : Lya Rahmawati</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <button @click="window.print()" class="px-5 py-2.5 glass-card text-white text-xs font-semibold rounded-xl flex items-center gap-2 hover:opacity-90 transition border-pink-400/50">
+                    <i data-lucide="printer" class="w-4 h-4 text-pink-300"></i> Cetak / Simpan PDF
+                </button>
+                <button @click="goToStep(8)" class="px-5 py-2.5 glass-card text-slate-200 text-xs rounded-xl hover:text-white transition">
+                    Edit Profil
+                </button>
+            </div>
+
+            <div class="flex justify-between items-center pt-4">
+                <button @click="goToStep(8)" class="px-5 py-2.5 rounded-xl glass-card text-slate-200 text-sm">Kembali</button>
+                <button @click="goToStep(10)" class="px-6 py-3 bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold rounded-xl text-sm inline-flex items-center gap-2 shadow-lg border border-rose-200/30">
+                    Tanya Konselor AI <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 10: AI COUNSELOR -->
+        <section x-show="currentStep === 10" x-transition.opacity.duration.500ms class="space-y-8" x-cloak>
+            <div class="glass-card p-6 rounded-3xl text-center space-y-2">
+                <span class="text-xs font-semibold text-cyan-300 uppercase tracking-widest">Teman Curhat & Diskusi BK</span>
+                <h2 class="font-serif text-3xl font-bold text-white">"Ada hal pribadi yang mau diceritakan?"</h2>
+                <p class="text-slate-200 text-sm">Diskusikan pertanyaan seputar emosi, rasa minder, cara berteman, atau penerimaan diri di sini:</p>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl space-y-2">
+                <span class="text-xs text-slate-300">Contoh topik curhat untuk tipe <strong class="text-cyan-300" x-text="userMBTI || 'pilihanmu'"></strong>:</span>
+                <div class="flex flex-wrap gap-2">
+                    <template x-for="q in getSuggestedQuestions()" :key="q">
+                        <button @click="askAI(q)" class="px-3 py-1.5 rounded-full bg-[#3d0615]/90 border border-rose-200/25 text-xs text-slate-200 hover:text-white hover:border-pink-400 text-left transition">
+                            <span x-text="q"></span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 h-80 flex flex-col justify-between space-y-4 border border-rose-200/25">
+                <div class="overflow-y-auto space-y-3 pr-2 flex-grow" id="chat-messages">
+                    <template x-for="(msg, idx) in chatHistory" :key="idx">
+                        <div :class="msg.role === 'user' ? 'justify-end' : 'justify-start'" class="flex items-start gap-2">
+                            <div :class="msg.role === 'user' ? 'bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-medium border border-rose-200/30' : 'bg-[#3d0615]/95 text-slate-100 border border-rose-200/20'"
+                                 class="p-3 rounded-2xl text-xs max-w-[80%] leading-relaxed shadow-lg">
+                                <span x-text="msg.text"></span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="flex gap-2">
+                    <input type="text" x-model="userQuery" @keydown.enter="sendChat()" class="flex-grow bg-[#3d0615]/95 border border-rose-200/25 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-pink-400" placeholder="Tulis pertanyaan atau curhatanmu di sini...">
+                    <button @click="sendChat()" class="px-5 bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold rounded-xl text-xs transition shadow-md border border-rose-200/30">Kirim</button>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-4">
+                <button @click="goToStep(9)" class="px-5 py-2.5 rounded-xl glass-card text-slate-200 text-sm">Kembali</button>
+                <button @click="goToStep(11)" class="px-6 py-3 bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold rounded-xl text-sm inline-flex items-center gap-2 shadow-lg border border-rose-200/30">
+                    Penutup <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 11: CLOSING -->
+        <section x-show="currentStep === 11" x-transition.opacity.duration.500ms class="text-center space-y-8 py-10" x-cloak>
+            <div class="glass-card p-8 rounded-3xl space-y-6 max-w-2xl mx-auto">
+                <div class="space-y-3">
+                    <span class="text-xs font-semibold text-cyan-300 uppercase tracking-widest">Awal Perjalananmu</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-white">BANGGA DENGAN DIRIMU!</h2>
+                </div>
+
+                <div class="space-y-4 text-slate-200 text-sm leading-relaxed">
+                    <p>Hebat banget! Kamu sudah menyelesaikan seluruh alur refleksi dan mengenal keunikan dirimu sendiri hari ini.</p>
+                    
+                    <div class="bg-[#3d0615]/85 p-6 rounded-2xl border-l-4 border-pink-400 text-left space-y-3 my-6">
+                        <p class="text-xs text-slate-300 font-bold">Pesan Pengingat Refleksi:</p>
+                        <p class="text-slate-100 text-xs">• Hasil refleksi hari ini jadikan pengingat saat kamu mulai merasa minder.</p>
+                        <p class="text-slate-100 text-xs">• Jadilah dirimu sendiri yang otentik tanpa harus meniru gaya orang lain.</p>
+                        <p class="text-slate-100 text-xs">• Selalu bersyukur dan cintai dirimu sendiri dengan segala kelebihan serta proses belajarmu.</p>
+                    </div>
+
+                    <p class="font-serif text-lg italic text-white pt-4">
+                        "Kamu tidak perlu menjadi orang lain untuk terlihat berharga. Keunikanmu adalah alasan mengapa kamu istimewa!"
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-wrap justify-center gap-4">
+                <button @click="goToStep(1)" class="px-6 py-3 glass-card hover:opacity-90 text-slate-200 font-semibold rounded-xl text-xs transition border border-rose-200/25">
+                    Coba Eksplorasi Lagi
+                </button>
+                <button @click="goToStep(9)" class="px-6 py-3 bg-gradient-to-r from-[#881337] to-[#be123c] text-white font-bold rounded-xl text-xs shadow-xl transition border border-rose-200/30">
+                    Lihat Kartu Personal Branding
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 bg-[#5e0b22]/95 border-t border-rose-200/25 py-6 px-4 text-center text-xs text-slate-300">
+        <div class="max-w-4xl mx-auto flex flex-col items-center justify-center gap-2">
+            <p>Self Eksplorasi & Personal Branding Siswa | <span class="text-pink-300 font-bold">by : Lya Rahmawati</span></p>
+            
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <button @click="openContactModal()" type="button" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-rose-200 underline underline-offset-4 font-semibold transition cursor-pointer">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i> Contact Person
+                </button>
+                <span class="text-rose-200/40">•</span>
+                <button @click="openPrivacyModal()" type="button" class="inline-flex items-center gap-1.5 text-cyan-300 hover:text-amber-300 underline underline-offset-4 font-semibold transition cursor-pointer">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Privacy Policy
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL CONTACT PERSON -->
+    <div x-show="showContactModal"
+         x-transition.opacity.duration.300ms
+         @keydown.escape.window="showContactModal = false"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+         x-cloak>
+        <div @click.away="showContactModal = false"
+             class="glass-card max-w-md w-full rounded-3xl p-6 md:p-8 border border-rose-200/30 shadow-2xl space-y-5 relative max-h-[85vh] overflow-y-auto">
+            
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 rounded-xl bg-amber-500/25 text-amber-300">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg md:text-xl font-bold text-white">Contact Person</h3>
+                        <p class="text-[11px] text-amber-300">Informasi Kontak Pengembang / Pemilik</p>
+                    </div>
+                </div>
+                <button @click="showContactModal = false" type="button" class="p-1.5 rounded-xl bg-[#3d0615] text-slate-200 hover:text-white border border-rose-200/20 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs md:text-sm text-slate-100 text-left">
+                <p class="text-xs text-slate-200">Silakan hubungi melalui tautan kontak resmi di bawah ini untuk pertanyaan, kolaborasi, atau informasi seputar media bimbingan dan konseling:</p>
+                
+                <div class="space-y-2 pt-2">
+                    <a href="https://instagram.com/_lyyrahmwt" target="_blank" class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#3d0615]/85 border border-rose-200/15 hover:border-pink-400 transition group">
+                        <div class="p-2 rounded-xl bg-pink-500/20 text-pink-300 group-hover:scale-110 transition">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Instagram</p>
+                            <p class="text-xs font-semibold text-white">@_lyyrahmwt</p>
+                        </div>
+                    </a>
+
+                    <a href="mailto:lyarahmawati7@gmail.com" class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#3d0615]/85 border border-rose-200/15 hover:border-cyan-400 transition group">
+                        <div class="p-2 rounded-xl bg-cyan-500/20 text-cyan-300 group-hover:scale-110 transition">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Email</p>
+                            <p class="text-xs font-semibold text-white">lyarahmawati7@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/6283135085670" target="_blank" class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#3d0615]/85 border border-rose-200/15 hover:border-emerald-400 transition group">
+                        <div class="p-2 rounded-xl bg-emerald-500/20 text-emerald-300 group-hover:scale-110 transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase tracking-wider font-bold">WhatsApp / Telepon</p>
+                            <p class="text-xs font-semibold text-white">083135085670</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+                <button @click="showContactModal = false" type="button" class="px-5 py-2.5 bg-gradient-to-r from-[#881337] to-[#be123c] hover:from-[#9f1239] hover:to-[#e11d48] text-white font-bold rounded-xl text-xs border border-rose-200/30 shadow-md transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PRIVACY POLICY -->
+    <div x-show="showPrivacyModal"
+         x-transition.opacity.duration.300ms
+         @keydown.escape.window="showPrivacyModal = false"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+         x-cloak>
+        <div @click.away="showPrivacyModal = false"
+             class="glass-card max-w-lg w-full rounded-3xl p-6 md:p-8 border border-rose-200/30 shadow-2xl space-y-5 relative max-h-[85vh] overflow-y-auto">
+            
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 rounded-xl bg-rose-500/25 text-amber-300">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg md:text-xl font-bold text-white">Privacy Policy</h3>
+                        <p class="text-[11px] text-cyan-300">Kebijakan Privasi & Kerahasiaan Konseling</p>
+                    </div>
+                </div>
+                <button @click="showPrivacyModal = false" type="button" class="p-1.5 rounded-xl bg-[#3d0615] text-slate-200 hover:text-white border border-rose-200/20 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs md:text-sm text-slate-100 leading-relaxed text-left">
+                <div class="p-3.5 rounded-2xl bg-[#3d0615]/85 border border-rose-200/15 space-y-1">
+                    <p class="font-bold text-amber-300 text-xs">1. Penyimpanan Data Lokal (100% Aman)</p>
+                    <p class="text-xs text-slate-200">Seluruh jawaban refleksi, pilihan kepribadian MBTI, data kartu personal branding, maupun percakapan di ruang Konselor Virtual hanya diproses secara lokal di perangkat/browser kamu dan <strong>tidak dikirim atau disimpan ke server eksternal mana pun</strong>.</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-[#3d0615]/85 border border-rose-200/15 space-y-1">
+                    <p class="font-bold text-cyan-300 text-xs">2. Prinsip Kerahasiaan Bimbingan & Konseling</p>
+                    <p class="text-xs text-slate-200">Media ini dirancang dengan menjunjung tinggi asas kerahasiaan BK agar siswa SMK merasa aman, nyaman, dan bebas mengekspresikan diri tanpa khawatir privasinya tersebar.</p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-[#3d0615]/85 border border-rose-200/15 space-y-1">
+                    <p class="font-bold text-pink-300 text-xs">3. Kendali Penuh di Tangan Pengguna</p>
+                    <p class="text-xs text-slate-200">Kamu memiliki kendali penuh untuk mencetak/menyimpan Kartu Personal Branding ke perangkatmu sendiri atau menghapus seluruh sesi kapan saja melalui tombol <strong>"Ulangi"</strong> di bagian atas halaman.</p>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+                <button @click="showPrivacyModal = false" type="button" class="px-5 py-2.5 bg-gradient-to-r from-[#881337] to-[#be123c] hover:from-[#9f1239] hover:to-[#e11d48] text-white font-bold rounded-xl text-xs border border-rose-200/30 shadow-md transition">
+                    Saya Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALPINE.JS LOGIC & DATABASE -->
+    <script>
+        function appData() {
+            return {
+                currentStep: 1,
+                showPrivacyModal: false,
+                showContactModal: false,
+                userMBTI: '',
+                activeData: null,
+                selectedStrengths: [],
+                selectedGrowth: '',
+                userQuery: '',
+                brokenLogos: { UNUGIRI: false, FKIP: false, BK: false },
+                brokenMbtiImgs: {},
+
+                headerLogos: [
+                    { label: 'UNUGIRI', src: './logounugiri.png', alt: 'logou nugiri' },
+                    { label: 'FKIP', src: './logofkip.png', alt: 'logo fkip' },
+                    { label: 'BK', src: './logobk.png', alt: 'logo bk' }
+                ],
+                
+                reflection: { match: '', mismatch: '', newStrength: '', hesitation: '', strengthProof: '' },
+                brandForm: { name: '', identity: '', skills: '', interest: '', tagline: '' },
+                chatHistory: [{ role: 'assistant', text: 'Halo Rekan Siswa! Saya Konselor Virtual BK. Ada yang mau kamu tanyakan tentang mengenali diri, mengatasi rasa minder, atau cara berteman?' }],
+
+                strengthOptions: [
+                    'Suka Membantu Teman', 'Pintar Menjaga Rahasia', 'Setia Kawan & Tulus', 'Pendengar Curhat yang Baik',
+                    'Sabar & Gak Cepat Marah', 'Mandiri & Tak Bergantung', 'Jujur & Otentik', 'Suka Menghibur Teman',
+                    'Punya Empati yang Tinggi', 'Mudah Memaafkan Orang'
+                ],
+
+                growthOptions: [
+                    'Rasa Percaya Diri (Stop Minder)', 'Mengontrol Emosi Pas Sedih/Marah', 'Stop Terlalu Mikirin Kata Orang',
+                    'Keberanian Berkata "TIDAK"', 'Menghargai Keunikan Diri', 'Cara Berteman yang Nyaman'
+                ],
+
+                mbtiDatabase: {
+                    'INTJ': { title: 'Si Pemikir Mandiri', color: '#06b6d4', bgColor: '#083344', img: './intj.jfif', tendency: 'Pribadi yang tenang, mandiri, suka berpikir mendalam, dan punya prinsip hidup yang kuat.', strengths: ['Mandiri & Teguh Prinsip', 'Pikirannya Luas & Dalam', 'Gak Gampang Ikut-Ikutan'], challenges: ['Suka Memendam Perasaan', 'Terkadang Terkesan Dingin'], bkQuestion: 'Gimana caramu menyampaikan pikiranmu ke teman dekat tanpa takut disalahpahami?' },
+                    'INTP': { title: 'Si Pengamat Unik', color: '#14b8a6', bgColor: '#042f2e', img: './intp.png', tendency: 'Penasaran dengan hal-hal baru, suka mengamati sekitar secara tenang, dan punya dunia imajinasi yang luas.', strengths: ['Jujur Apa Adanya', 'Rasa Ingin Tahu Tinggi', 'Gak Suka Drama'], challenges: ['Suka Asyik Sendiri', 'Kadang Bingung Ungkapkan Emosi'], bkQuestion: 'Bagaimana cara terbaikmu agar tetap nyaman menjadi diri sendiri saat berada di keramaian teman?' },
+                    'ENTJ': { title: 'Si Berani & Tegas', color: '#10b981', bgColor: '#022c22', img: './entj.png', tendency: 'Pribadi yang percaya diri, berani mengemukakan pendapat, dan suka membantu mengarahkan teman.', strengths: ['Percaya Diri Tinggi', 'Berani & Bertanggung Jawab', 'Jujur Langsung ke Poin'], challenges: ['Kadang Agak Keras Suaranya', 'Kurang Sabar Pas Teman Sedih'], bkQuestion: 'Gimana cara melatih rasa empati biar teman-temanmu merasa makin nyaman cerita sama kamu?' },
+                    'ENTP': { title: 'Si Seru & Banyak Ide', color: '#f59e0b', bgColor: '#451a03', img: './entp.jfif', tendency: 'Lincah, antusias, suka diskusi seru, dan selalu punya sudut pandang unik yang bikin suasana ramai.', strengths: ['Humoristis & Ramah', 'Pikiran Sangat Terbuka', 'Cepat Nyambung Sama Orang'], challenges: ['Gampang Terdistraksi Fokusnya', 'Kadang Suka Canda Berlebihan'], bkQuestion: 'Bagaimana caramu menjaga perasaan teman saat kamu lagi ingin bercanda seru?' },
+
+                    'INFJ': { title: 'Si Penyayang Tulus', color: '#38bdf8', bgColor: '#0c4a6e', img: './infj.jfif', tendency: 'Pribadi lembut, peka dengan perasaan orang lain, setia kawan, dan suka membantu secara diam-diam.', strengths: ['Empati Sangat Tinggi', 'Penyabar & Pendengar Baik', 'Tulus Tanpa Pamrih'], challenges: ['Gampang Capek Hati (Burnout)', 'Terlalu Keras Menyalahkan Diri'], bkQuestion: 'Sudahkah kamu memberikan waktu istirahat dan kasih sayang untuk dirimu sendiri hari ini?' },
+                    'INFP': { title: 'Si Jiwa Lembut Otentik', color: '#ec4899', bgColor: '#500724', img: './infp.png', tendency: 'Punya imajinasi indah, sangat menghargai kejujuran hati, penuh empati, dan menyukai keindahan seni.', strengths: ['Perasaan Sangat Halus & Tulus', 'Kreatif Dalam Mengespresikan Diri', 'Setia Kawan'], challenges: ['Gampang Minder & Perasa', 'Suka Menyembunyikan Sedih'], bkQuestion: 'Apa hal paling berharga dari dirimu yang membuatmu merasa bangga menjadi seorang INFP?' },
+                    'ENFJ': { title: 'Si Penebar Kebaikan', color: '#34d399', bgColor: '#064e3b', img: './enfj.png', tendency: 'Hangat, suka menyemangati teman yang lagi sedih, mudah merangkul siapa saja, dan berjiwa penolong.', strengths: ['Pintar Nyemangatin Teman', 'Ramah & Disukai Banyak Orang', 'Peka Kebutuhan Orang'], challenges: ['Suka Mikirin Kata Orang', 'Sungkan Tolak Bantuan'], bkQuestion: 'Gimana cara menyeimbangkan waktu antara peduli sama teman dan peduli sama kesehatan mentalmu sendiri?' },
+                    'ENFP': { title: 'Si Ceria Penuh Warna', color: '#fbbf24', bgColor: '#78350f', img: './enfp.png', tendency: 'Penuh energi ramah, gampang akrab sama siapa saja, ekspresif, dan selalu membawa keceriaan.', strengths: ['Sangat Ramah & Bikin Happy', 'Ekspresif & Jujur', 'Mudah Beradaptasi'], challenges: ['Suasana Hati Cepat Berubah', 'Kadang Suka Kebingungan Sendiri'], bkQuestion: 'Saat perasaanmu lagi sedih, ke mana atau ke siapa kamu paling nyaman menumpahkan isi hatimu?' },
+
+                    'ISTJ': { title: 'Si Penjaga Janji', color: '#94a3b8', bgColor: '#1e293b', img: './istj.jfif', tendency: 'Tenang, jujur, memegang teguh janji, dan sangat menghargai keteraturan serta kerapian hidup.', strengths: ['Sangat Bisa Dipercaya', 'Jujur & Memegang Janji', 'Tenang & Tidak Aneh-Aneh'], challenges: ['Kurang Suka Perubahan Mendadak', 'Agak Sulit Ungkapkan Sayang'], bkQuestion: 'Bagaimana cara sederhana yang paling nyaman buatmu untuk menunjukkan rasa sayang ke teman/keluarga?' },
+                    'ISFJ': { title: 'Si Pelindung Lembut', color: '#22d3ee', bgColor: '#164e63', img: './isfj.png', tendency: 'Setia, perhatian sama detail kecil kebiasaan teman, suka merawat, dan paling gak suka konflik.', strengths: ['Sangat Perhatian & Setia', 'Sabar & Ringan Tangan', 'Menjaga Perasaan Orang'], challenges: ['Suka Gak Enakan Nolak', 'Suka Mendam Masalah Sendiri'], bkQuestion: 'Kenapa kamu harus belajar berani berkata "Tidak" saat dirimu sendiri sedang merasa lelah?' },
+                    'ESTJ': { title: 'Si Rapi & Bertanggung Jawab', color: '#059669', bgColor: '#065f46', img: './estj.png', tendency: 'Disiplin, teratur, suka kerapian, dan selalu jadi pengingat hal-hal baik buat teman kelompoknya.', strengths: ['Bertanggung Jawab Tinggi', 'Disiplin & Teratur', 'Tegas Mana Benar/Salah'], challenges: ['Kadang Agak Kaku', 'Gampang Kesel Kalau Messy'], bkQuestion: 'Gimana caranya agar kamu bisa tetap tenang dan santai saat keadaan di sekitarmu tidak berjalan rapi?' },
+                    'ESFJ': { title: 'Si Sahabat Hangat', color: '#0891b2', bgColor: '#155e75', img: './esfj.png', tendency: 'Penuh kasih sayang, suka ngumpul bareng, ingat ulang tahun teman, dan paling suka suasana rukun.', strengths: ['Sangat Perhatian & Ramah', 'Bikin Suasana Rukun', 'Suka Berbagi Cerita'], challenges: ['Gampang Sedih Pas Dikritik', 'Suka Takut Ditinggal Teman'], bkQuestion: 'Bagaimana cara membangun rasa percaya diri bahwa dirimu itu berharga tanpa perlu tergantung pujian teman?' },
+
+                    'ISTP': { title: 'Si Santai & Pengamat', color: '#64748b', bgColor: '#334155', img: './istp.png', tendency: 'Santai, gak suka ribet, tenang menghadapi masalah, dan lebih suka langsung bertindak daripada banyak omong.', strengths: ['Santai & Gak Bikin Pusing', 'Tenang Pas Krisis', 'Jujur & Tidak Suka Drama'], challenges: ['Pendiam Banget', 'Kadang Dikira Gak Peduli'], bkQuestion: 'Gimana caramu memberitahu temanmu kalau sebenarnya kamu peduli sama mereka meskipun kamu jarang ngomong?' },
+                    'ISFP': { title: 'Si Jiwa Seni Lembut', color: '#d97706', bgColor: '#78350f', img: './isfp.png', tendency: 'Sangat menghargai keindahan, lembut hatinya, menyukai kedamaian, dan ekspresif lewat karya/gaya diri.', strengths: ['Hatinya Sangat Lembut', 'Punya Rasa Seni Bagus', 'Menghargai Kebebasan Diri'], challenges: ['Suka Malu Memuji Diri', 'Gampang Terluka Perasaannya'], bkQuestion: 'Apa hal paling unik dari gaya atau karyamu yang paling bikin kamu merasa bangga menjadi dirimu?' },
+                    'ESTP': { title: 'Si Spontan & Asyik', color: '#ea580c', bgColor: '#7c2d12', img: './estp.jfif', tendency: 'Lincah, spontan, suka kegiatan luar ruangan yang seru, dan pintar mencairkan kecanggungan.', strengths: ['Asyik & Gak Bikin Bosan', 'Berani Coba Hal Baru', 'Cepat Berbaur'], challenges: ['Kadang Keburu-Buru', 'Cepat Bosan Dengar Curhat Panjang'], bkQuestion: 'Bagaimana caramu melatih kesabaran saat mendengarkan cerita teman yang lagi butuh didengarkan?' },
+                    'ESFP': { title: 'Si Pembawa Keceriaan', color: '#f59e0b', bgColor: '#713f12', img: './esfp.jfif', tendency: 'Suka berbagi kebahagiaan, bikin orang lain tertawa, ramah, dan menikmati setiap momen kehidupan.', strengths: ['Menebar Energi Positif', 'Sangat Ramah & Cerita', 'Bikin Orang Tertawa'], challenges: ['Gampang Sedih Saat Sendiri', 'Suka Menghindari Pembicaraan Serious'], bkQuestion: 'Saat kamu lagi merasa sedih di dalam hati, apa yang biasanya kamu lakukan untuk menenangkan dirimu?' }
+                },
+
+                get currentTheme() {
+                    if (this.userMBTI && this.mbtiDatabase[this.userMBTI]) {
+                        return { color: this.mbtiDatabase[this.userMBTI].color };
+                    }
+                    return { color: '#ec4899' };
+                },
+
+                initApp() {
+                    setTimeout(() => {
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
+                    }, 200);
+                },
+
+                openContactModal() {
+                    this.showContactModal = true;
+                    this.$nextTick(() => {
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
+                    });
+                },
+
+                openPrivacyModal() {
+                    this.showPrivacyModal = true;
+                    this.$nextTick(() => {
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
+                    });
+                },
+
+                goToStep(step) {
+                    this.currentStep = step;
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    setTimeout(() => {
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
+                    }, 100);
+                },
+
+                selectMBTI(code) {
+                    this.userMBTI = code;
+                    this.activeData = this.mbtiDatabase[code];
+                },
+
+                toggleStrength(item) {
+                    if (this.selectedStrengths.includes(item)) {
+                        this.selectedStrengths = this.selectedStrengths.filter(s => s !== item);
+                    } else {
+                        if (this.selectedStrengths.length < 4) {
+                            this.selectedStrengths.push(item);
+                        }
+                    }
+                },
+
+                validateAndNext(targetStep) {
+                    if (targetStep === 4) {
+                        if (!this.userMBTI) {
+                            alert('Silakan pilih salah satu tipe kepribadian MBTI terlebih dahulu ya!');
+                            return;
+                        }
+                    } else if (targetStep === 6) {
+                        if (!this.reflection.match.trim() || !this.reflection.mismatch.trim() || !this.reflection.newStrength.trim() || !this.reflection.hesitation.trim()) {
+                            alert('Mohon lengkapi semua pertanyaan refleksi (nomor 1 sampai 4) terlebih dahulu sebelum lanjut!');
+                            return;
+                        }
+                    } else if (targetStep === 7) {
+                        if (this.selectedStrengths.length === 0 || !this.selectedGrowth || !this.reflection.strengthProof.trim()) {
+                            alert('Mohon pilih kekuatan karakter, ceritakan pengalamanmu, dan pilih 1 aspek yang ingin dilatih terlebih dahulu!');
+                            return;
+                        }
+                    } else if (targetStep === 9) {
+                        if (!this.brandForm.name.trim()) {
+                            alert('Mohon isi nama lengkap/panggilan terlebih dahulu untuk merancang kartu profil!');
+                            return;
+                        }
+                        this.generateCard();
+                    }
+                    this.goToStep(targetStep);
+                },
+
+                generateCard() {
+                    if (!this.brandForm.name) this.brandForm.name = 'Siswa SMK';
+                    if (!this.brandForm.identity) this.brandForm.identity = 'Pribadi Otentik';
+                },
+
+                getSuggestedQuestions() {
+                    if (this.userMBTI === 'INFP') {
+                        return ['Saya sering merasa minder dan merasa gak sepintar teman lain, gimana solusinya?', 'Bagaimana cara agar saya gak gampang sedih pas dikritik?', 'Gimana caranya berani ngomong jujur ke teman?'];
+                    } else if (this.userMBTI === 'INFJ') {
+                        return ['Saya sering capek hati karena terlalu mikirin masalah teman, gimana cara mengatasinya?', 'Gimana caranya berani menolak bantuan tanpa merasa bersalah?'];
+                    }
+                    return ['Gimana cara percaya diri menjadi diri sendiri tanpa takut dinilai orang?', 'Bagaimana cara mengontrol emosi saat lagi marah/sedih?', 'Langkah kecil apa yang bisa saya lakukan agar makin mencintai diri sendiri?'];
+                },
+
+                askAI(q) {
+                    this.userQuery = q;
+                    this.sendChat();
+                },
+
+                sendChat() {
+                    if (!this.userQuery.trim()) return;
+                    const q = this.userQuery;
+                    this.chatHistory.push({ role: 'user', text: q });
+                    this.userQuery = '';
+
+                    setTimeout(() => {
+                        let ans = 'Terima kasih sudah mau berbagi cerita ya! Kunci utama mencintai diri sendiri adalah belajar menerima kekuranganmu sambil terus merawat kelebihanmu. Kamu berharga apa adanya.';
+                        if (q.includes('minder') || q.includes('percaya diri')) {
+                            ans = 'Rasa minder itu timbul kalau kita sibuk membandingkan kelebihan orang lain dengan kekurangan kita. Coba mulai hari ini, fokus sama hal-hal baik dan keunikan yang kamu punya ya!';
+                        } else if (q.includes('emosi') || q.includes('sedih') || q.includes('marah')) {
+                            ans = 'Wajar banget kalau kamu merasa emosi atau sedih. Tarik napas dalam-dalam, beri waktu untuk dirimu tenang sebentar. Jangan dipendam sendiri, kamu bisa cerita ke orang yang paling kamu percaya.';
+                        }
+                        this.chatHistory.push({ role: 'assistant', text: ans });
+                        this.$nextTick(() => {
+                            const el = document.getElementById('chat-messages');
+                            if (el) el.scrollTop = el.scrollHeight;
+                        });
+                    }, 600);
+                },
+
+                resetAll() {
+                    if (confirm('Apakah kamu yakin ingin mengulang sesi eksplorasi dari awal?')) {
+                        this.userMBTI = '';
+                        this.activeData = null;
+                        this.selectedStrengths = [];
+                        this.selectedGrowth = '';
+                        this.reflection = { match: '', mismatch: '', newStrength: '', hesitation: '', strengthProof: '' };
+                        this.brandForm = { name: '', identity: '', skills: '', interest: '', tagline: '' };
+                        this.currentStep = 1;
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
